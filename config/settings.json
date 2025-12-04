@@ -1,0 +1,27 @@
+{
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "chunk_size": 1024,
+    "device_id": null
+  },
+  "stt": {
+    "provider": "local-whisper",
+    "language": "pt",
+    "model_name": "base"
+  },
+  "meeting": {
+    "title": "Meeting",
+    "save_raw_audio": true,
+    "save_transcript": true
+  },
+  "ui": {
+    "theme": "light",
+    "auto_scroll": true,
+    "show_levels": true
+  },
+  "storage": {
+    "base_dir": "./recordings",
+    "transcript_format": "txt"
+  }
+}
