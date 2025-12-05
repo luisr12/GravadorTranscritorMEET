@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Recorder - Guia de Instalação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+        
+        .step h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .step p {
+            margin-bottom: 10px;
+        }
+        
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+        
+        .error {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li:before {
+            content: "☐ ";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1em;
+            color: #667eea;
+            transition: all 0.3s;
+        }
+        
+        .tab-button.active {
+            border-bottom-color: #667eea;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            color: #0c5aa0;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Meeting Recorder</h1>
+            <p>Gravador de Reuniões com Transcrição 100% Offline</p>
+        </header>
+        
+        <div class="content">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('rapido')">⚡ Início Rápido</button>
+                <button class="tab-button" onclick="switchTab('completo')">📚 Guia Completo</button>
+                <button class="tab-button" onclick="switchTab('faq')">❓ FAQ</button>
+            </div>
+            
+            <!-- INÍCIO RÁPIDO -->
+            <div id="rapido" class="tab-content active">
+                <div class="section">
+                    <h2>⚡ Início Rápido (5 minutos)</h2>
+                    
+                    <div class="step">
+                        <h3>Passo 1: Verificar Python</h3>
+                        <p>Abra PowerShell e digite:</p>
+                        <div class="code-block">python --version</div>
+                        <p>Resultado esperado: <code>Python 3.8+</code></p>
+                        <p><strong>Se não funcionar:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Baixe Python em: <a href="https://www.python.org/downloads/" target="_blank">python.org</a></li>
+                            <li><strong>Importante:</strong> Marque "Add Python to PATH"</li>
+                            <li>Reinicie PowerShell após instalação</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Passo 2: Verificar FFmpeg</h3>
+                        <p>Digite no PowerShell:</p>
+                        <div class="code-block">ffmpeg -version</div>
+                        <p><strong>Se não encontrar:</strong></p>
+                        <div class="code-block">choco install ffmpeg</div>
+                        <p>Ou baixe manualmente em: <a href="https://ffmpeg.org/download.html" target="_blank">ffmpeg.org</a></p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Passo 3: Ir para Pasta do Projeto</h3>
+                        <div class="code-block">cd "C:\Users\Luis Ricardo\OneDrive\Documentos(1)\Prodjeto"</div>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Passo 4: Criar Ambiente Virtual</h3>
+                        <div class="code-block">python -m venv venv
+venv\Scripts\activate</div>
+                        <p class="success">✅ Você deve ver: <code>(venv) C:\Users\...></code></p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Passo 5: Instalar Dependências</h3>
+                        <div class="code-block">pip install -r requirements.txt</div>
+                        <p>⏳ Aguarde 5-10 minutos na primeira vez</p>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>Passo 6: Executar!</h3>
+                        <div class="code-block">python main.py</div>
+                        <p class="success">🎉 A interface gráfica deve abrir!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GUIA COMPLETO -->
+            <div id="completo" class="tab-content">
+                <div class="section">
+                    <h2>📚 Guia Completo de Instalação</h2>
+                    
+                    <div class="info-box">
+                        <strong>📖 Para informações completas:</strong><br>
+                        Abra o arquivo <code>GUIA_INSTALACAO_COMPLETO.md</code> no seu editor de texto favorito ou visualize em:
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>VS Code</li>
+                            <li>Notepad++</li>
+                            <li>Ou qualquer editor Markdown</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Tópicos Cobertos:</h3>
+                    <ul style="margin-left: 20px; line-height: 2;">
+                        <li>✅ Requisitos do Sistema (Windows, macOS, Linux)</li>
+                        <li>✅ Instalação Passo-a-Passo Detalhada</li>
+                        <li>✅ Configuração de Áudio (Stereo Mix)</li>
+                        <li>✅ Como Usar a Aplicação</li>
+                        <li>✅ Transcrição com Whisper</li>
+                        <li>✅ Troubleshooting Completo</li>
+                        <li>✅ Perguntas Frequentes com Respostas</li>
+                    </ul>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3>Arquivos de Documentação:</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <tr style="background: #f8f9fa;">
+                                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Arquivo</th>
+                                <th style="padding: 10px; text-align: left; border: 1px solid #dee2e6;">Descrição</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #dee2e6;"><code>INICIO_RAPIDO.md</code></td>
+                                <td style="padding: 10px; border: 1px solid #dee2e6;">Setup em 5 minutos</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 10px; border: 1px solid #dee2e6;"><code>GUIA_INSTALACAO_COMPLETO.md</code></td>
+                                <td style="padding: 10px; border: 1px solid #dee2e6;">Guia profissional completo</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #dee2e6;"><code>README.md</code></td>
+                                <td style="padding: 10px; border: 1px solid #dee2e6;">Visão geral do projeto</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 10px; border: 1px solid #dee2e6;"><code>CRIAR_INSTALADOR.md</code></td>
+                                <td style="padding: 10px; border: 1px solid #dee2e6;">Como compilar para .exe</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ -->
+            <div id="faq" class="tab-content">
+                <div class="section">
+                    <h2>❓ Perguntas Frequentes</h2>
+                    
+                    <div class="step">
+                        <h3>P: Preciso de internet durante o uso?</h3>
+                        <p><strong>R:</strong> Não! Após instalar, tudo funciona offline. Internet é necessária apenas para:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Download do modelo Whisper (primeira vez)</li>
+                            <li>Atualizar dependências</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step success">
+                        <h3>P: Meus dados são privados?</h3>
+                        <p><strong>R:</strong> Sim, 100%! Tudo roda localmente:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>✅ Dados não são enviados para nenhum servidor</li>
+                            <li>✅ Não são usados para treinar modelos</li>
+                            <li>✅ Você tem controle total</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>P: Qual modelo Whisper devo usar?</h3>
+                        <p><strong>R:</strong> Depende de seus requisitos:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>tiny (39MB):</strong> Rápido, menos preciso</li>
+                            <li><strong>base (140MB):</strong> ⭐ Recomendado - bom equilíbrio</li>
+                            <li><strong>small (466MB):</strong> Mais preciso</li>
+                            <li><strong>medium (769MB):</strong> Muito preciso</li>
+                            <li><strong>large (2.9GB):</strong> Máxima precisão (8GB+ RAM)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step">
+                        <h3>P: Quanto tempo leva para transcrever?</h3>
+                        <p><strong>R:</strong> Varia conforme o modelo (para 1 hora de áudio):</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>tiny: 2-3 minutos</li>
+                            <li>base: 20-30 minutos ⭐</li>
+                            <li>small: 30-40 minutos</li>
+                            <li>medium: 1-1.5 horas</li>
+                            <li>large: 2-3 horas</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="step warning">
+                        <h3>P: Tive erro "Python não encontrado"</h3>
+                        <p><strong>R:</strong> Reinstale Python de <a href="https://www.python.org/downloads/" target="_blank">python.org</a></p>
+                        <p><strong>⚠️ Importante:</strong> Marque "Add Python to PATH" durante instalação</p>
+                    </div>
+                    
+                    <div class="step warning">
+                        <h3>P: FFmpeg não foi encontrado</h3>
+                        <p><strong>R:</strong> Instale com:</p>
+                        <div class="code-block">choco install ffmpeg</div>
+                        <p>Ou baixe manualmente em: <a href="https://ffmpeg.org/download.html" target="_blank">ffmpeg.org</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>🎯 Próximos Passos</h2>
+                
+                <ul class="checklist">
+                    <li>Python 3.8+ instalado e no PATH</li>
+                    <li>FFmpeg instalado e verificado</li>
+                    <li>venv criado e ativado</li>
+                    <li>requirements.txt instalado</li>
+                    <li>python main.py executado com sucesso</li>
+                    <li>Microfone testado na interface</li>
+                    <li>Primeira gravação de teste realizada</li>
+                    <li>Pronto para usar em reuniões reais! 🎉</li>
+                </ul>
+            </div>
+            
+            <div class="btn-group">
+                <a href="GUIA_INSTALACAO_COMPLETO.md" class="btn btn-primary">📚 Abrir Guia Completo</a>
+                <a href="INICIO_RAPIDO.md" class="btn btn-secondary">⚡ Início Rápido</a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Meeting Recorder v2.0 | Atualizado: 4 de Dezembro de 2025</p>
+            <p>Gravador de Reuniões com Transcrição 100% Offline e Gratuito</p>
+        </footer>
+    </div>
+    
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
